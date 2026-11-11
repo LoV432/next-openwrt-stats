@@ -380,6 +380,23 @@ async function getSession(displayName: string) {
 	}
 }
 
+// From libubus: enum ubus_msg_status
+const UBUS_STATUS_NAMES: Record<number, string> = {
+	1: 'INVALID_COMMAND',
+	2: 'INVALID_ARGUMENT',
+	3: 'METHOD_NOT_FOUND',
+	4: 'NOT_FOUND',
+	5: 'NO_DATA',
+	6: 'PERMISSION_DENIED',
+	7: 'TIMEOUT',
+	8: 'NOT_SUPPORTED',
+	9: 'UNKNOWN_ERROR',
+	10: 'CONNECTION_FAILED',
+	11: 'NO_MEMORY',
+	12: 'PARSE_ERROR',
+	13: 'SYSTEM_ERROR'
+};
+
 type SendUbusReturnType = Promise<
 	| {
 			success: true;
@@ -431,6 +448,15 @@ async function sendUbus(
 				call: ubusObject
 			};
 		}
+		const status = parsedResponse.data.result[0];
+		if (status !== 0) {
+			return {
+				success: false,
+				ubusErrorMessage: `ubus call failed with status ${status} (${UBUS_STATUS_NAMES[status] ?? 'UNKNOWN'})`,
+				rawResponse: jsonResponse,
+				call: ubusObject
+			};
+		}
 		return {
 			success: true,
 			data: parsedResponse.data,
@@ -462,6 +488,8 @@ type UbusBatchResponses =
 			jsonrpc: string;
 			id: number;
 			ubusErrorMessage: string;
+			// ubus status code when the call returned one (non-zero); undefined for JSON-RPC errors
+			ubusStatus?: number;
 			rawResponse: object;
 			call: object;
 	  };
@@ -508,7 +536,8 @@ async function sendUbusBatch(
 		let hasAccessDenied: boolean[] = [];
 		const filteredPrasedResponses = parsedResponse.data.map(
 			(filteredParsedResponse) => {
-				if (filteredParsedResponse.result) {
+				const status = filteredParsedResponse.result?.[0];
+				if (filteredParsedResponse.result && status === 0) {
 					hasAccessDenied.push(false);
 					return {
 						success: true,
@@ -533,9 +562,12 @@ async function sendUbusBatch(
 						success: false,
 						jsonrpc: filteredParsedResponse.jsonrpc,
 						id: filteredParsedResponse.id,
+						ubusStatus: status,
 						ubusErrorMessage: checkAccessDenied.success
 							? 'Access denied'
-							: 'Failed to parse ubus response',
+							: status !== undefined
+								? `ubus call failed with status ${status} (${UBUS_STATUS_NAMES[status] ?? 'UNKNOWN'})`
+								: 'Failed to parse ubus response',
 						rawResponse: jsonResponse.find(
 							(response: any) => response.id === filteredParsedResponse.id
 						),
