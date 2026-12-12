@@ -5,9 +5,9 @@ ubus JSON-RPC API (`POST /ubus`) for two fake routers. `data.mjs` defines
 those routers and their clients.
 
 ```sh
-npm run mock:seed     # create/migrate drizzle/db/local.db and register the mock routers
-npm run mock:router   # start the mock routers (Main Router :8101, Living Room AP :8102)
-PBR_ENABLED=true PRESENCE_ENABLED=true npm run dev
+pnpm mock:seed     # create/migrate drizzle/db/local.db and register the mock routers
+pnpm mock:router   # start the mock routers (Main Router :8101, Living Room AP :8102)
+PBR_ENABLED=true PRESENCE_ENABLED=true pnpm dev
 ```
 
 - Login for every mock router: `root` / `password`.

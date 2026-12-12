@@ -1,0 +1,9 @@
+minimumReleaseAgeExclude:
+  - '@hookform/resolvers@7.0.14'
+  - lucide-react@1.91.0
+
+allowBuilds:
+  esbuild: true
+  # optional native crypto acceleration for ssh2; not needed
+  cpu-features: false
+  ssh2: false

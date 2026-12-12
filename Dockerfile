@@ -1,12 +1,13 @@
-FROM node:22.7-slim AS base
+FROM node:22.23-slim AS base
+RUN corepack enable
 
 # Install dependencies only when needed
 FROM base AS deps
 WORKDIR /app
 
 # Install dependencies based on the preferred package manager
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
 
 
 # Rebuild the source code only when needed
@@ -21,7 +22,7 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED 1
 
 RUN mkdir -p /app/drizzle/db
-RUN npm run build
+RUN pnpm run build
 
 # Production image, copy all the files and run next
 FROM base AS runner
@@ -53,7 +54,7 @@ COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/public ./public
 COPY ./drizzle ./drizzle
 RUN mkdir -p /app/drizzle/db
-RUN cd ./drizzle && npm install
+RUN cd ./drizzle && pnpm install --frozen-lockfile --prod
 
 COPY ./entrypoint.sh ./entrypoint.sh
 RUN chmod +x ./entrypoint.sh
