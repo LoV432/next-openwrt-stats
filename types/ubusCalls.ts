@@ -19,7 +19,8 @@ export const loginSchema = z.object({
 export const validResponseSchema = z.object({
 	jsonrpc: z.string(),
 	id: z.number(),
-	result: z.tuple([z.number(), z.any()])
+	// Some calls (e.g. uci commit/revert/set) return only a status code: [0]
+	result: z.tuple([z.number(), z.any().optional()])
 });
 export const accessDeniedSchema = z.object({
 	jsonrpc: z.string(),

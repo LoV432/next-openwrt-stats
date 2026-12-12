@@ -135,7 +135,9 @@ export async function GET(request: NextRequest) {
 
 		const parsedBoardData = updateInfoSchema.safeParse(boardData.result?.[1]);
 		const efiData = response.data.filter((data) => data.id === 2)[0];
-		if (!parsedBoardData.success || !efiData.success) {
+		// file stat returns NOT_FOUND (4) when /sys/firmware/efi doesn't exist, i.e. non-EFI system
+		const efiNotFound = !efiData?.success && efiData?.ubusStatus === 4;
+		if (!parsedBoardData.success || (!efiData?.success && !efiNotFound)) {
 			logError({
 				displayName: router.data.displayName,
 				...parsedBoardData
@@ -365,7 +367,7 @@ export async function GET(request: NextRequest) {
 			packages: packagesListClean.sort(),
 			displayName: router.data.displayName,
 			rootfs_type: parsedBoardData.data.rootfs_type,
-			isEfi: efiData.result[1] ? true : false
+			isEfi: efiData.success && efiData.result[1] ? true : false
 		};
 
 		return new Response(
