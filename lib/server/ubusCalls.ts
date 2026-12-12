@@ -16,7 +16,7 @@ type UbusCallReturnType =
 			data: {
 				jsonrpc: string;
 				id: number;
-				result: [number, any];
+				result: [number, any?];
 			};
 			call: object;
 			rawResponse: object;
@@ -403,7 +403,7 @@ type SendUbusReturnType = Promise<
 			data: {
 				jsonrpc: string;
 				id: number;
-				result: [number, any];
+				result: [number, any?];
 			};
 			rawResponse: object;
 			call: object;
@@ -479,7 +479,7 @@ type UbusBatchResponses =
 			success: true;
 			jsonrpc: string;
 			id: number;
-			result: [number, any];
+			result: [number, any?];
 			rawResponse: object;
 			call: object;
 	  }
