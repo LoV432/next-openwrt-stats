@@ -2,7 +2,7 @@
 import { DhcpDevices } from '@/lib/server/dhcpDevices';
 import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader } from './ui/card';
-import { LoaderCircle, RouterIcon, UserIcon, WifiIcon } from 'lucide-react';
+import { ChevronDown, LoaderCircle, UserIcon, WifiIcon } from 'lucide-react';
 import { WifiClients, WifiClientsTraffic } from '@/lib/server/wifiAPs';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import {
@@ -11,7 +11,6 @@ import {
 	formatBytes,
 	secondsToHumanReadable
 } from '@/lib/utils';
-import { Button } from './ui/button';
 import { useEffect, useState } from 'react';
 import { useWifiAPsQuery } from '@/providers/wifiAPsContext';
 import { SVGIcon } from './SVGIcons';
@@ -232,33 +231,27 @@ function ClientCard({
 							<WifiIcon className="h-8 w-8" />
 						)}
 					</div>
-					<h3 className="mx-2 overflow-hidden text-ellipsis whitespace-nowrap text-lg font-semibold">
-						{device.deviceName || 'Unknown Device'}
-					</h3>
-					<div className="ml-auto flex items-center gap-2">
-						{presenceEnabled && (
-							<PresenceHistoryDialog
-								clientMac={device.macAddress}
-								clientName={device.deviceName}
-							/>
-						)}
-						{monitorEnabled && (
-							<DeviceMonitorDialog
-								deviceIp={device.ipAddress}
-								deviceName={device.deviceName}
-							/>
-						)}
+					<div className="mx-2 min-w-0 flex-1">
+						<h3
+							className="overflow-hidden text-ellipsis whitespace-nowrap text-lg font-semibold"
+							title={device.deviceName || 'Unknown Device'}
+						>
+							{device.deviceName || 'Unknown Device'}
+						</h3>
+						{/* AP name as a subtitle (instead of a wide button) so the
+						device name gets the room; still opens the WiFi details. */}
 						{wifiData && (
 							<Popover>
 								<PopoverTrigger asChild>
-									<Button className="gap-1.5" variant="outline" size="sm">
-										<RouterIcon className="h-4 w-4" />
-										<span className="text-muted-foreground text-sm">
-											{wifiData.displayName}
-										</span>
-									</Button>
+									<button
+										type="button"
+										className="text-muted-foreground hover:text-foreground flex max-w-full cursor-pointer items-center gap-0.5 text-left text-sm transition-colors"
+									>
+										<span className="truncate">{wifiData.displayName}</span>
+										<ChevronDown className="h-3.5 w-3.5 shrink-0" />
+									</button>
 								</PopoverTrigger>
-								<PopoverContent className="w-80" align="end">
+								<PopoverContent className="w-80" align="start">
 									<div className="space-y-2">
 										<h4 className="mb-2 font-medium">
 											WiFi Connection Details
@@ -302,6 +295,20 @@ function ClientCard({
 									</div>
 								</PopoverContent>
 							</Popover>
+						)}
+					</div>
+					<div className="ml-auto flex shrink-0 items-center gap-2">
+						{presenceEnabled && (
+							<PresenceHistoryDialog
+								clientMac={device.macAddress}
+								clientName={device.deviceName}
+							/>
+						)}
+						{monitorEnabled && (
+							<DeviceMonitorDialog
+								deviceIp={device.ipAddress}
+								deviceName={device.deviceName}
+							/>
 						)}
 					</div>
 				</div>
