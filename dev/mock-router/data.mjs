@@ -162,5 +162,8 @@ export const CLIENTS = [
 	{ mac: '02:AA:00:00:00:07', hostname: 'thermostat', ip: '192.168.1.107', signal: -69, mbps: 0.1, wifi: at('main', 'phy0-ap0') },
 	{ mac: '02:AA:00:00:00:08', hostname: 'game-console', ip: '192.168.1.120', signal: -58, mbps: 60, wifi: at('ap', 'phy1-ap0') },
 	{ mac: '02:BB:00:00:00:01', hostname: 'guest-phone', ip: '192.168.1.140', signal: -63, mbps: 5, wifi: at('main', 'phy0-ap1'), flaky: { period: 600, off: 240 } },
-	{ mac: '02:BB:00:00:00:02', ip: '192.168.1.141', signal: -80, mbps: 0.2, wifi: at('main', 'phy0-ap1') }
+	{ mac: '02:BB:00:00:00:02', ip: '192.168.1.141', signal: -80, mbps: 0.2, wifi: at('main', 'phy0-ap1') },
+	// Long names without spaces, to exercise card layout.
+	{ mac: '02:AA:00:00:00:09', hostname: 'living-room-chromecast-ultra-4k', ip: '192.168.1.109', signal: -57, mbps: 30, wifi: at('ap', 'phy1-ap0') },
+	{ mac: '02:11:22:33:44:11', hostname: 'DESKTOP-7QK3N2FHOMEOFFICEWORKSTATION', ip: '192.168.1.51' }
 ];
