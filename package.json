@@ -6,7 +6,9 @@
 		"dev": "next dev --turbopack",
 		"build": "next build",
 		"start": "next start",
-		"lint": "next lint"
+		"lint": "next lint",
+		"mock:router": "node dev/mock-router/server.mjs",
+		"mock:seed": "node dev/mock-router/seed.mjs"
 	},
 	"dependencies": {
 		"@hookform/resolvers": "^5.2.1",
