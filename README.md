@@ -180,3 +180,7 @@ Notes:
 - Captures run on the primary router only, so you see the client's traffic that passes through it (for example internet traffic), not traffic that stays inside an access point.
 - Up to 3 captures can run at the same time. SSH traffic (port 22) is excluded from captures.
 - With software flow offloading enabled on the router, long-lived connections may appear incomplete.
+
+## License
+
+[MIT](LICENSE)
